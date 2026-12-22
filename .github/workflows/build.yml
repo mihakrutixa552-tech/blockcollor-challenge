@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -72,7 +72,7 @@ jobs:
           find src -type f | head -n 60
 
       - name: Set up Gradle 8.1.1
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.1.1'
 
@@ -98,7 +98,7 @@ jobs:
           ls -la build/libs
 
       - name: Upload JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: BlockColorChallenge-jar
           path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
@@ -111,7 +111,7 @@ jobs:
           zip -j "$GITHUB_WORKSPACE/BlockColorChallenge-mod.zip" $(find . -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar')
 
       - name: Upload ZIP with JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: BlockColorChallenge-zip
           path: BlockColorChallenge-mod.zip
